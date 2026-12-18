@@ -49,10 +49,13 @@ export async function POST(req:NextRequest){
   if(typeof body.id!=='string'||!UUID.test(body.id))return NextResponse.json({error:'Jugador no válido.'},{status:400});
   const problem=validateNickname(body.nickname);
   if(problem)return NextResponse.json({error:problem},{status:400});
-  const nickname=(body.nickname as string).trim();
+  const requested=(body.nickname as string).trim();
   // Never lower a score: merge with what is already stored (progress only grows).
-  const existing=await fetch(db.url+'/choco_players?select=completed&id=eq.'+body.id,{headers:db.headers,signal:timeout(),cache:'no-store'});
-  const [prev]=existing.ok?await existing.json() as {completed:string[]}[]:[];
+  const existing=await fetch(db.url+'/choco_players?select=nickname,completed&id=eq.'+body.id,{headers:db.headers,signal:timeout(),cache:'no-store'});
+  if(!existing.ok)throw new Error('lookup');
+  const [prev]=await existing.json() as {nickname:string;completed:string[]}[];
+  // One nickname per device: the first one saved for this player id is final.
+  const nickname=prev?.nickname??requested;
   const completed=sanitizeCompleted([...(prev?.completed??[]),...sanitizeCompleted(body.completed)]);
   const res=await fetch(db.url+'/choco_players?on_conflict=id',{
    method:'POST',
@@ -62,7 +65,7 @@ export async function POST(req:NextRequest){
   });
   if(res.status===409)return NextResponse.json({error:'Ese apodo ya está en uso. Prueba con otro.'},{status:409});
   if(!res.ok)throw new Error('upsert');
-  return NextResponse.json({ok:true,score:completed.length*POINTS_PER_MISSION,completed},{headers:NO_STORE});
+  return NextResponse.json({ok:true,nickname,score:completed.length*POINTS_PER_MISSION,completed},{headers:NO_STORE});
  }catch{
   return NextResponse.json({error:'No se pudo guardar tu puntaje. Inténtalo de nuevo.'},{status:502,headers:NO_STORE});
  }
