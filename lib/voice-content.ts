@@ -4,7 +4,7 @@ export const greeting = '¡Hola, explorador! Soy Benkos. 🌿 Hoy podemos descub
 export const voiceIntro = '¡Hola! Ahora puedes escuchar mis respuestas.';
 export const voiceTest = '¡Hola, explorador! Soy Benkos. Ven, vamos a descubrir juntos las maravillas de nuestro Chocó.';
 export const allowedNarration = new Set([
- greeting, voiceIntro, voiceTest, ...topics.map(t=>t.answer), ...quizzes.map(q=>q.explanation),
+ greeting, voiceIntro, voiceTest, ...topics.map(t=>t.answer), ...quizzes.flatMap(q=>q.questions.map(x=>x.explanation)),
  ...Object.values(condotoFacts), localAnswer('fiestas de Condoto'),
  ...quickQuestions.map(({answer})=>answer),
  localAnswer('hola'),localAnswer('11'),localAnswer('pregunta desconocida'),

@@ -7,12 +7,48 @@ export const topics = [
  {id:'stories', title:'Cuentos del Pacífico', subtitle:'Viaja con tu imaginación', icon:'📖', color:'#DDF1F5', prompt:'Cuéntame un cuento de la selva', keywords:/cuento|relato|leyenda|f[aá]bula|historia de/, answer:'Te cuento una historia inventada: Lía, una pequeña rana, encontró basura junto al río. Llamó a sus amigos y, con la ayuda de sus familias, limpiaron la orilla. El río volvió a ser un lugar hermoso para todos. ¿Qué aprendió Lía sobre trabajar en equipo?'}
 ];
 export const quizzes = [
- {id:'q1',topic:'nature',question:'¿Qué ayuda a conservar la selva del Chocó?',options:['Cuidar los árboles','Arrojar basura al río','Atrapar animales silvestres'],correct:0, explanation:'¡Exacto! Los árboles son hogar y alimento para muchas especies.'},
- {id:'q2',topic:'culture',question:'¿Cuál es un instrumento de la chirimía chocoana?',options:['Arpa','Clarinete','Guitarra eléctrica'],correct:1, explanation:'¡Muy bien! El clarinete suele llevar la melodía en la chirimía.'},
- {id:'q3',topic:'math',question:'En el río hay 7 peces y llegan 4 más. ¿Cuántos hay?',options:['9','10','11'],correct:2, explanation:'¡Lo lograste! 7 + 4 = 11.'},
- {id:'q4',topic:'history',question:'¿A orillas de qué río está Quibdó?',options:['Atrato','Amazonas','Magdalena'],correct:0, explanation:'¡Sí! Quibdó está a orillas del río Atrato.'},
- {id:'q5',topic:'tech',question:'¿Qué le permite a un robot detectar obstáculos?',options:['Una mochila','Un sensor','Una cuchara'],correct:1, explanation:'¡Correcto! Los sensores ayudan a los robots a percibir su entorno.'},
- {id:'q6',topic:'stories',question:'En el cuento de Lía, ¿qué ayudó a limpiar la orilla?',options:['Esperar sin hacer nada','Trabajar en equipo','Esconder la basura'],correct:1, explanation:'¡Así es! Juntos podemos cuidar nuestro territorio.'}
+ {id:"q1",topic:"nature",summary:"Protege la selva y conoce a sus habitantes.",story:"",questions:[
+  {"question":"¿Qué ayuda a conservar la selva del Chocó?","options":["Cuidar los árboles","Arrojar basura al río","Atrapar animales silvestres"],"correct":0,"explanation":"¡Exacto! Los árboles son hogar y alimento para muchas especies."},
+  {"question":"¿Cómo es el clima en la selva del Chocó?","options":["Muy seco","Muy lluvioso","Con nieve"],"correct":1,"explanation":"¡Muy bien! El Chocó es una de las regiones más lluviosas del mundo."},
+  {"question":"¿Qué gran animal visita cada año las costas del Pacífico chocoano?","options":["El oso polar","El camello","La ballena jorobada"],"correct":2,"explanation":"¡Sí! Las ballenas jorobadas llegan al Pacífico a tener sus crías."},
+  {"question":"¿Cuál de estos animales es un anfibio?","options":["La rana","El tucán","El jaguar"],"correct":0,"explanation":"¡Correcto! La rana es un anfibio: puede vivir en el agua y en la tierra."},
+  {"question":"Si ves un animal silvestre en la selva, ¿qué es lo mejor?","options":["Llevarlo a casa","Observarlo sin molestarlo","Lanzarle piedras"],"correct":1,"explanation":"¡Así es! Observar con respeto ayuda a proteger a los animales."}
+ ]},
+ {id:"q2",topic:"culture",summary:"Escucha, baila y celebra nuestras tradiciones.",story:"",questions:[
+  {"question":"¿Cuál es un instrumento de la chirimía chocoana?","options":["Arpa","Clarinete","Guitarra eléctrica"],"correct":1,"explanation":"¡Muy bien! El clarinete suele llevar la melodía en la chirimía."},
+  {"question":"¿Cuál de estos también suena en la chirimía?","options":["El bombo","El violín","El piano"],"correct":0,"explanation":"¡Exacto! El bombo marca el ritmo de la chirimía."},
+  {"question":"¿Cómo se llaman las fiestas de San Francisco de Asís en Quibdó?","options":["El Carnaval de Barranquilla","La Feria de las Flores","Las Fiestas de San Pacho"],"correct":2,"explanation":"¡Sí! San Pacho es una gran celebración de Quibdó, reconocida por la UNESCO."},
+  {"question":"¿Qué es el abozao?","options":["Una comida","Un baile tradicional del Chocó","Un animal"],"correct":1,"explanation":"¡Correcto! El abozao es un baile alegre de nuestra región."},
+  {"question":"¿Cómo podemos mantener vivas nuestras tradiciones?","options":["Aprendiendo de las personas mayores","Olvidándolas","Burlándonos de ellas"],"correct":0,"explanation":"¡Así es! Las personas mayores guardan saberes muy valiosos."}
+ ]},
+ {id:"q3",topic:"math",summary:"Resuelve retos con peces, canoas y frutas.",story:"",questions:[
+  {"question":"En el río hay 7 peces y llegan 4 más. ¿Cuántos hay?","options":["9","10","11"],"correct":2,"explanation":"¡Lo lograste! 7 + 4 = 11."},
+  {"question":"Tienes 15 chontaduros y compartes 6. ¿Cuántos te quedan?","options":["9","8","11"],"correct":0,"explanation":"¡Muy bien! 15 - 6 = 9."},
+  {"question":"Hay 3 canoas y en cada una van 4 personas. ¿Cuántas personas son?","options":["7","12","34"],"correct":1,"explanation":"¡Excelente! 3 × 4 = 12."},
+  {"question":"Repartes 20 bananos entre 5 amigos. ¿Cuántos recibe cada uno?","options":["5","15","4"],"correct":2,"explanation":"¡Correcto! 20 repartido entre 5 es 4."},
+  {"question":"¿Qué número sigue: 5, 10, 15, 20...?","options":["21","25","30"],"correct":1,"explanation":"¡Sí! Vamos de 5 en 5, así que sigue el 25."}
+ ]},
+ {id:"q4",topic:"history",summary:"Viaja por los ríos y municipios del Chocó.",story:"",questions:[
+  {"question":"¿A orillas de qué río está Quibdó?","options":["Atrato","Amazonas","Magdalena"],"correct":0,"explanation":"¡Sí! Quibdó está a orillas del río Atrato."},
+  {"question":"¿Cuál es la capital del Chocó?","options":["Condoto","Quibdó","Istmina"],"correct":1,"explanation":"¡Muy bien! Quibdó es la capital del departamento del Chocó."},
+  {"question":"¿Por cuál metal precioso es muy conocido Condoto?","options":["El hierro","El aluminio","El platino"],"correct":2,"explanation":"¡Exacto! Condoto tiene una historia minera ligada al platino y al oro."},
+  {"question":"¿Qué costas tiene el Chocó?","options":["En el océano Pacífico y el mar Caribe","Solo en un lago","No tiene costas"],"correct":0,"explanation":"¡Correcto! El Chocó es el único departamento de Colombia con costas en los dos."},
+  {"question":"¿En qué subregión del Chocó está Condoto?","options":["El Darién","El San Juan","El Atrato"],"correct":1,"explanation":"¡Así es! Condoto pertenece a la subregión del San Juan."}
+ ]},
+ {id:"q5",topic:"tech",summary:"Descubre cómo funcionan los robots y las máquinas.",story:"",questions:[
+  {"question":"¿Qué le permite a un robot detectar obstáculos?","options":["Una mochila","Un sensor","Una cuchara"],"correct":1,"explanation":"¡Correcto! Los sensores ayudan a los robots a percibir su entorno."},
+  {"question":"¿Qué le dice a un robot lo que debe hacer?","options":["Un programa","Una hoja de árbol","Un zapato"],"correct":0,"explanation":"¡Muy bien! Un programa es una lista de instrucciones."},
+  {"question":"¿Qué parte ayuda a un robot a moverse?","options":["La pantalla","El micrófono","El motor"],"correct":2,"explanation":"¡Sí! Los motores mueven ruedas, brazos y otras partes."},
+  {"question":"¿Qué aparato convierte la luz del sol en electricidad?","options":["Un ventilador","Un panel solar","Una linterna"],"correct":1,"explanation":"¡Exacto! Los paneles solares aprovechan la energía del sol."},
+  {"question":"¿Cuál de estas contraseñas es más segura?","options":["1234","Tu nombre","Una larga que solo tú y tu familia conozcan"],"correct":2,"explanation":"¡Así es! Una contraseña larga y secreta protege mejor."}
+ ]},
+ {id:"q6",topic:"stories",summary:"Acompaña a Lía, la pequeña rana.",story:"Lía, una pequeña rana, encontró basura junto al río. Llamó a sus amigos y, con la ayuda de sus familias, limpiaron la orilla. El río volvió a ser un lugar hermoso para todos.",questions:[
+  {"question":"En el cuento de Lía, ¿qué ayudó a limpiar la orilla?","options":["Esperar sin hacer nada","Trabajar en equipo","Esconder la basura"],"correct":1,"explanation":"¡Así es! Juntos podemos cuidar nuestro territorio."},
+  {"question":"¿Qué animal es Lía?","options":["Una rana","Una tortuga","Un tucán"],"correct":0,"explanation":"¡Muy bien! Lía es una pequeña rana."},
+  {"question":"¿Qué encontró Lía junto al río?","options":["Un tesoro","Un tambor","Basura"],"correct":2,"explanation":"¡Correcto! Lía encontró basura junto al río."},
+  {"question":"¿A quiénes llamó Lía para pedir ayuda?","options":["A nadie","A sus amigos","A un robot"],"correct":1,"explanation":"¡Sí! Pedir ayuda hace más fácil resolver los problemas."},
+  {"question":"¿Cómo quedó el río al final?","options":["Hermoso para todos","Seco","Lleno de basura"],"correct":0,"explanation":"¡Exacto! El río volvió a ser un lugar hermoso para todos."}
+ ]}
 ];
 export function blocked(input:string) {
  if (/\b[\w.+-]+@[\w.-]+\.[a-z]{2,}\b|\+?\d[\d\s-]{7,}\d|mi (direcci[oó]n|tel[eé]fono|contrase[nñ]a|nombre completo)|vivo en|me llamo|mi escuela/i.test(input)) return 'Por seguridad, no compartas nombres, teléfonos, direcciones ni datos privados. Podemos aprender sin saber quién eres.';
