@@ -5,6 +5,8 @@ import {issueNarrationTicket} from '@/lib/narration-ticket';
 export const dynamic='force-dynamic';
 export const maxDuration=25;
 function chatConfig(){
+ const openaiKey=process.env.OPENAI_API_KEY?.trim();
+ if(openaiKey)return {key:openaiKey,baseUrl:'https://api.openai.com/v1',model:process.env.OPENAI_MODEL?.trim()||'gpt-4o-mini',provider:'openai' as const};
  const routerKey=process.env.OPENROUTER_API_KEY?.trim();
  if(routerKey&&process.env.OPENROUTER_ENABLED==='true'){
   return {key:routerKey,baseUrl:'https://openrouter.ai/api/v1',model:'openrouter/free',provider:'openrouter' as const};
